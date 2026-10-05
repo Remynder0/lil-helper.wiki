@@ -1,4 +1,4 @@
-*Language: [???? Fran�ais](Home-FR)*
+*Language: [Français](Home-FR)*
 
 # 1. Home — Overview
 
