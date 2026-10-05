@@ -1,4 +1,4 @@
-*Langue : [???? English](Home)*
+*Langue : [English](Home)*
 
 # 1. Home — Vue d'ensemble
 
