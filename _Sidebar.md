@@ -1,4 +1,4 @@
-### ???? English
+### English
 
 * [Home — Overview](Home)
 * [Architecture & Tech Stack](Architecture-and-Tech-Stack)
@@ -18,7 +18,7 @@
 * [Validation Rules — Draft Input](Validation-Rules)
 * [Safe to Leave / Abandon Rule](Safe-to-Leave-Rule)
 
-### ???? Fran�ais
+### Français
 
 * [Home — Vue d'ensemble](Home-FR)
 * [Architecture & Tech Stack](Architecture-et-Tech-Stack-FR)
