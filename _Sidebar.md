@@ -1,4 +1,4 @@
-### English
+### 🇬🇧 English
 
 * [Home — Overview](Home)
 * [Architecture & Tech Stack](Architecture-and-Tech-Stack)
@@ -18,15 +18,15 @@
 * [Validation Rules — Draft Input](Validation-Rules)
 * [Safe to Leave / Abandon Rule](Safe-to-Leave-Rule)
 
-### Français
+### 🇫🇷 Français
 
 * [Home — Vue d'ensemble](Home-FR)
 * [Architecture & Tech Stack](Architecture-et-Tech-Stack-FR)
 * [Système OCR — Scan de l'écran de jeu](Systeme-OCR-FR)
 * [Système Boon — Parsing des replays .dem](Systeme-Boon-FR)
 * [Règles du Ranked — Progression & Boucliers](Regles-Ranked-FR)
-* [Règle de Lane Outcome — Heuristique de résultat de lane](Lane-Outcome-FR)
-* [Règle de Representativité — La règle des 5/10](Regle-des-5-10-FR)
+* [Règle de Lane Outcome — Heuristique](Lane-Outcome-FR)
+* [Règle de Représentativité — La règle des 5/10](Regle-des-5-10-FR)
 * [Draft Advisor — Optimiseur combinatoire](Draft-Advisor-FR)
 * [Draft Recommendations — Scoring des picks](Draft-Recommendations-FR)
 * [Analytics Engine — Matchups, Synergies & Lanes](Analytics-Engine-FR)

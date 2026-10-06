@@ -1,4 +1,4 @@
-*Langue : [???? English](OCR-System)*
+*Langue : [🇬🇧 English](OCR-System)*
 
 # 3. Système OCR — Scan de l'écran de jeu
 
@@ -10,8 +10,8 @@
 flowchart TD
     A["👁️ Clic Occult Eye Button"] --> B["Rust: FindWindowW<br/>(SDL_app / Valve001)"]
     B --> C["Capture droits 30%<br/>du menu Escape"]
-    C --> D["Preprocessing :<br/>Grayscale → Threshold → 2x Upscale"]
-    D --> E["Base64 PNG → Frontend"]
+    C --> D["Preprocessing :<br/>Grayscale -> Threshold -> 2x Upscale"]
+    D --> E["Base64 PNG -> Frontend"]
     E --> F["Tesseract.js Worker<br/>(lang: eng)"]
     F --> G["Tokenisation par lignes"]
     G --> H["findSectionBoundaries<br/>(Allies vs Enemies)"]
@@ -34,9 +34,9 @@ Le backend Win32 utilise `FindWindowW` + `IsWindowVisible` pour localiser la fen
 
 | Opération | Paramètre | But |
 |:---|:---|:---|
-| Grayscale | `into_luma8()` | Convertir RGBA → niveaux de gris |
-| Seuillage | `luma > 95 → noir (0)`, sinon `blanc (255)` | Le texte Deadlock est clair sur fond sombre |
-| Upscale | `2x bilinéaire (Triangle)` | Sharpening des contours de lettres |
+| Grayscale | `into_luma8()` | Convertir RGBA en niveaux de gris |
+| Seuillage | `luma > 95 -> noir (0)`, sinon `blanc (255)` | Le texte Deadlock est clair sur fond sombre |
+| Upscale | `2x linéaire (Triangle)` | Sharpening des contours de lettres |
 
 ### Étape 3 — Matching héros par Levenshtein
 
@@ -44,20 +44,19 @@ Le backend Win32 utilise `FindWindowW` + `IsWindowVisible` pour localiser la fen
 
 | Règle | Condition | Confiance |
 |:---|:---|:---|
-| **Exact match** complet | `cleanWord(token) === cleanWord(hero.name)` | 100% |
-| **Mot partiel** exact | Token correspond à un mot du nom multi-mots | 95% |
-| **Fuzzy partiel** | Token ≥ 4 chars, mot héros ≥ 5 chars, distance = 1 | 75% |
-| **Noms courts (≤ 4 chars)** | **EXACT UNIQUEMENT** — pas de fuzzy | — |
-| **Levenshtein distance 1** | Nom héros 5-6 chars, `|len diff| ≤ 1` | 80% |
-| **Levenshtein distance 2** | Nom héros ≥ 7 chars, `|len diff| ≤ 1` | 60% |
+| **Exact match complet** | `cleanWord(token) === cleanWord(hero.name)` | 100% |
+| **Mot partiel exact** | Token correspond à un mot du nom multi-mots | 95% |
+| **Fuzzy partiel** | Token >= 4 chars, mot héros >= 5 chars, distance = 1 | 75% |
+| **Noms courts (<= 4 chars)** | **EXACT UNIQUEMENT** — pas de fuzzy | — |
+| **Levenshtein distance 1** | Nom héros 5-6 chars, `\|len diff\| <= 1` | 80% |
+| **Levenshtein distance 2** | Nom héros >= 7 chars, `\|len diff\| <= 1` | 60% |
 
 > [!IMPORTANT]
-> **Protection des noms courts** : Les héros avec un nom ≤ 4 caractères (Ivy, Lash, Haze, Shiv, Rem) **doivent correspondre exactement**. Cela évite les faux positifs comme `last → Lash`, `have → Haze`, `ship → Shiv`, `server → Seven`.
+> **Protection des noms courts** : Les héros avec un nom <= 4 caractères (Ivy, Lash, Haze, Shiv, Rem) **doivent correspondre exactement**. Cela évite les faux positifs comme `last -> Lash`, `have -> Haze`, `ship -> Shiv`, `server -> Seven`.
 
 #### Mots UI exclus (Stop Words)
 
 Le système exclut automatiquement les mots courants de l'interface de jeu :
-
 ```
 niveau, contacts, occultistes, equipe, ennemie, enemy, team,
 kills, death, assists, ping, fps, server, report, mute, chat,
@@ -65,7 +64,7 @@ patron, ombre, matriarche, archmother, hidden, king, menu,
 echap, escape, joueur, player, profil, profile, steam...
 ```
 
-#### Protection spéciale Krill ≠ Kill
+#### Protection spéciale Krill != Kill
 
 ```typescript
 if (hw === 'krill' && clean === 'kill') continue;
@@ -96,9 +95,9 @@ Support **bilingue** (français + anglais). Si aucun header n'est trouvé, le te
 
 Les héros détectés sont triés par **ordre d'apparition verticale dans le texte** :
 ```
-Yellow Slot 1 → Yellow Slot 2 → Blue Slot 1 → Blue Slot 2 → Green Slot 1 → Green Slot 2
+Yellow Slot 1 -> Yellow Slot 2 -> Blue Slot 1 -> Blue Slot 2 -> Green Slot 1 -> Green Slot 2
 ```
 
-Maximum strict : **6 héros par équipe** (Deadlock est un 6v6).
+Maximum strict : **6 héros par équipe**.
 
 ---

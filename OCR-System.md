@@ -1,4 +1,4 @@
-*Language: [???? Fran�ais](Systeme-OCR-FR)*
+*Language: [🇫🇷 Français](Systeme-OCR-FR)*
 
 # 3. OCR System — Game Screen Scan
 
@@ -10,8 +10,8 @@
 flowchart TD
     A["👁️ Click Occult Eye Button"] --> B["Rust: FindWindowW<br/>(SDL_app / Valve001)"]
     B --> C["Capture right 30%<br/>of Escape menu"]
-    C --> D["Preprocessing:<br/>Grayscale → Threshold → 2x Upscale"]
-    D --> E["Base64 PNG → Frontend"]
+    C --> D["Preprocessing:<br/>Grayscale -> Threshold -> 2x Upscale"]
+    D --> E["Base64 PNG -> Frontend"]
     E --> F["Tesseract.js Worker<br/>(lang: eng)"]
     F --> G["Line-by-line Tokenization"]
     G --> H["findSectionBoundaries<br/>(Allies vs Enemies)"]
@@ -28,14 +28,12 @@ let title_candidates = ["Deadlock\0", "Project8\0", "Citadel\0"];
 let class_candidates = ["SDL_app\0", "Valve001\0"];
 ```
 
-The Win32 backend uses `FindWindowW` + `IsWindowVisible` to locate the Deadlock window, then `GetWindowRect` for coordinates.
-
 ### Step 2 — Image Preprocessing
 
 | Operation | Parameter | Purpose |
 |:---|:---|:---|
-| Grayscale | `into_luma8()` | Convert RGBA → grayscale |
-| Thresholding | `luma > 95 → black (0)`, else `white (255)` | Deadlock text is light on a dark background |
+| Grayscale | `into_luma8()` | Convert RGBA to grayscale |
+| Thresholding | `luma > 95 -> black (0)`, else `white (255)` | Deadlock text is light on a dark background |
 | Upscale | `2x bilinear (Triangle)` | Sharpens letter contours for OCR |
 
 ### Step 3 — Levenshtein Hero Matching
@@ -46,13 +44,13 @@ The Win32 backend uses `FindWindowW` + `IsWindowVisible` to locate the Deadlock 
 |:---|:---|:---|
 | **Full Exact match** | `cleanWord(token) === cleanWord(hero.name)` | 100% |
 | **Partial Exact word** | Token matches a word in a multi-word name | 95% |
-| **Partial Fuzzy** | Token ≥ 4 chars, hero word ≥ 5 chars, distance = 1 | 75% |
-| **Short Names (≤ 4 chars)** | **EXACT ONLY** — no fuzzy allowed | — |
-| **Levenshtein distance 1** | Hero name 5-6 chars, `|len diff| ≤ 1` | 80% |
-| **Levenshtein distance 2** | Hero name ≥ 7 chars, `|len diff| ≤ 1` | 60% |
+| **Partial Fuzzy** | Token >= 4 chars, hero word >= 5 chars, distance = 1 | 75% |
+| **Short Names (<= 4 chars)** | **EXACT ONLY** — no fuzzy allowed | — |
+| **Levenshtein distance 1** | Hero name 5-6 chars, `\|len diff\| <= 1` | 80% |
+| **Levenshtein distance 2** | Hero name >= 7 chars, `\|len diff\| <= 1` | 60% |
 
 > [!IMPORTANT]
-> **Short Name Protection**: Heroes with names ≤ 4 characters (Ivy, Lash, Haze, Shiv, Rem) **must match exactly**. This prevents false positives with generic UI words (`last → Lash`, `have → Haze`, `ship → Shiv`, `server → Seven`).
+> **Short Name Protection**: Heroes with names <= 4 characters (Ivy, Lash, Haze, Shiv, Rem) **must match exactly**. This prevents false positives with generic UI words (`last -> Lash`, `have -> Haze`, `ship -> Shiv`, `server -> Seven`).
 
 #### Excluded UI Words (Stop Words)
 
@@ -64,7 +62,7 @@ patron, ombre, matriarche, archmother, hidden, king, menu,
 echap, escape, joueur, player, profil, profile, steam...
 ```
 
-#### Krill ≠ Kill Special Protection
+#### Krill != Kill Special Protection
 
 ```typescript
 if (hw === 'krill' && clean === 'kill') continue;
@@ -95,7 +93,7 @@ const ENEMIES_HEADER_REGEX = /(?:equipe\s*ennemie|enemy\s*team|enemies|enemy)/i;
 
 Detected heroes are sorted by **vertical appearance order in the text**:
 ```
-Yellow Slot 1 → Yellow Slot 2 → Blue Slot 1 → Blue Slot 2 → Green Slot 1 → Green Slot 2
+Yellow Slot 1 -> Yellow Slot 2 -> Blue Slot 1 -> Blue Slot 2 -> Green Slot 1 -> Green Slot 2
 ```
 
 Strict maximum: **6 heroes per team**.

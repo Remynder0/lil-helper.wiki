@@ -1,4 +1,4 @@
-*Langue : [???? English](Ranked-Rules)*
+*Langue : [🇬🇧 English](Ranked-Rules)*
 
 # 5. Règles du Ranked — Progression & Boucliers
 
@@ -6,13 +6,13 @@
 
 ### Structure des rangs
 
-- Chaque **tier** contient **6 subranks** (I à VI)
-- Chaque **subrank** = **1 000 points** (donc 6 000 pts par tier complet)
-- Badge = `tier * 10 + subrank` (ex: badge `23` = tier 2, subrank 3)
+- Chaque **tier** comporte **6 sous-rangs** (I à VI)
+- Chaque **sous-rang** = **1 000 points** (6 000 points pour un tier complet)
+- Badge = `tier * 10 + subrank` (ex: badge `13` = tier 1, subrank 3)
 
-### Barème des victoires consécutives (Win Streak)
+### Système de points (Win Streak)
 
-| N° victoire consécutive | Points gagnés |
+| Victoire consécutive | Points gagnés |
 |:---:|:---:|
 | 1ère | +300 |
 | 2ème | +300 |
@@ -21,27 +21,23 @@
 | 5ème | +410 |
 | 6ème et + | +430 |
 
-```typescript
-export const WINSTREAK_POINTS: readonly number[] = [300, 300, 370, 390, 410, 430];
-```
-
 ### Défaites
 
-- **Perte standard** : −300 points
-- La perte **ne peut pas** descendre en dessous de 0 total
+- **Défaite standard** : −300 points
+- Le total des points **ne peut pas descendre sous 0**.
 
-### Mécanisme des boucliers de rétrogradation
+### Mécanisme des boucliers (Demotion Shield)
 
 ```mermaid
 flowchart TD
-    LOSS["Défaite (-300 pts)"] --> CHECK{"Points au-dessus<br/>du plancher < 300 ?"}
-    CHECK -->|Oui| SHIELD{"Boucliers > 0 ?"}
-    SHIELD -->|Oui| CONSUME["Bouclier consommé ✨<br/>Points = plancher du subrank<br/>Perte effective limitée"]
-    SHIELD -->|Non| DEMOTE["Rétrogradation ⬇️<br/>Perte complète de -300"]
+    LOSS["Défaite (-300 pts)"] --> CHECK{"Points au-dessus<br/>du plancher < 300?"}
+    CHECK -->|Oui| SHIELD{"Boucliers > 0?"}
+    SHIELD -->|Oui| CONSUME["Bouclier consommé ✨<br/>Points = plancher exact<br/>Perte limitée"]
+    SHIELD -->|Non| DEMOTE["Démotion ⬇️<br/>Perte totale de -300"]
     CHECK -->|Non| NORMAL["Perte normale<br/>-300 points"]
 ```
 
-#### Plancher de subrank
+#### Plancher du sous-rang (Subrank Floor)
 
 ```typescript
 const subrankFloor = Math.floor(initialProgress / 1000) * 1000;
@@ -51,26 +47,9 @@ const subrankFloor = Math.floor(initialProgress / 1000) * 1000;
 
 | Événement | Boucliers attribués |
 |:---|:---:|
-| **Promotion** vers subrank 1 d'un nouveau tier | **5** boucliers |
-| **Promotion** vers tout autre subrank | **2** boucliers |
-| **Rétrogradation** vers subrank 1 | **5** boucliers |
-| **Rétrogradation** vers autre subrank | **2** boucliers |
-
-### Calcul de la win streak avant un match
-
-```typescript
-export function calculateWinStreakBefore(matchDate: string, allMatches: Match[]): number {
-  const sorted = allMatches
-    .filter((m) => m.date < matchDate && m.result !== 'cancel')
-    .sort((a, b) => b.date.localeCompare(a.date));
-
-  let streak = 0;
-  for (const m of sorted) {
-    if (m.result === 'win') streak++;
-    else break;
-  }
-  return streak;
-}
-```
+| **Promotion** au sous-rang 1 d'un nouveau tier | **5** boucliers |
+| **Promotion** à tout autre sous-rang | **2** boucliers |
+| **Démotion** au sous-rang 1 | **5** boucliers |
+| **Démotion** à tout autre sous-rang | **2** boucliers |
 
 ---

@@ -1,4 +1,4 @@
-*Language: [???? Fran�ais](Regles-Ranked-FR)*
+*Language: [🇫🇷 Français](Regles-Ranked-FR)*
 
 # 5. Ranked Rules — Progression & Shields
 
