@@ -1,4 +1,4 @@
-*Language: [???? Fran�ais](Safe-to-Leave-FR)*
+*Language: [🇫🇷 Français](Safe-to-Leave-FR)*
 
 # 17. Safe to Leave / Abandon Rule
 
@@ -14,7 +14,7 @@ flowchart TD
     WINNER -->|Yes| WIN["result = 'win' ✅"]
     WINNER -->|No| LEAVER{"A teammate leaved ?<br/>(abandon_match_time_s > 0)"}
     LEAVER -->|Yes| CANCEL["result = 'cancel' ⚪<br/>(no points loss)"]
-    LEAVER -->|No| LOSS["result = 'loss' ❌<br/>(ennemy leaved, count match)"]
+    LEAVER -->|No| LOSS["result = 'loss' ❌<br/>(enemy leaved, count match)"]
 ```
 
 | Scenario | Result |

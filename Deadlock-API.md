@@ -1,4 +1,4 @@
-*Language: [???? Fran�ais](API-Deadlock-FR)*
+*Language: [🇫🇷 Français](API-Deadlock-FR)*
 
 # 14. Deadlock API — REST Client & Rate Limiting
 
@@ -14,18 +14,11 @@
 | `/v1/players/{id}/rank` | GET | Badge, subrank, progression |
 | `/v1/analytics/badge-distribution` | GET | Global rank distribution |
 
-### Error Management
-
-| HTTP Code | Diagnosis | Action |
-|:---:|:---|:---|
-| 404 | Match not found | Try via `.dem` |
-| 429 | Rate limit (3 req/h/IP) | Cooldown with `retryAfterSeconds` |
-| 503 | Steam coordinator down | Auto-retry (1.5s backoff) |
-
 ### Protections
 
+- Handles Rate Limits (HTTP 429) with `retryAfterSeconds`.
+- Handles Steam Coordinator down (HTTP 503) with auto-retry of 1.5s.
 - **UI Cooldown**: 2 minutes between manual syncs.
 - **Batching**: Syncs in chunks of 4 parallel matches.
-- **API Key**: Optional support via `X-API-KEY` header.
 
 ---

@@ -1,4 +1,4 @@
-*Langue : [???? English](Representativeness-Rule)*
+*Langue : [🇬🇧 English](Representativeness-Rule)*
 
 # 7. Règle de Representativité — La règle des 5/10
 

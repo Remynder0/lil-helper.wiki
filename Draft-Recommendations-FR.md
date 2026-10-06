@@ -1,12 +1,10 @@
-*Langue : [???? English](Draft-Recommendations)*
+*Langue : [🇬🇧 English](Draft-Recommendations)*
 
 # 9. Draft Recommendations — Scoring des picks
 
 > **Fichier clé** : [`draftRecommendations.ts`](file:///c:/dev/deadlock-analyse/src/services/analytics/draftRecommendations.ts)
 
 ### Score composite
-
-Le score de recommandation n'est pas un simple winrate, mais une moyenne pondérée (des poids appliqués aux winrates) selon le contexte :
 
 > [!NOTE]
 > Dans le système actuel de Deadlock, tous les joueurs apparaissent simultanément avec un héros pré-sélectionné (fenêtre de 45s pour swap). Lors d'un scan OCR réussi, l'application connaît donc la draft 6v6 complète. Le calcul utilise alors toujours les 3 facteurs.

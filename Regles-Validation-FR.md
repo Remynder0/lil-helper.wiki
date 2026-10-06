@@ -1,4 +1,4 @@
-*Langue : [???? English](Validation-Rules)*
+*Langue : [🇬🇧 English](Validation-Rules)*
 
 # 16. Règles de Validation — Draft Input
 

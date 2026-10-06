@@ -1,4 +1,4 @@
-*Langue : [???? English](Deadlock-API)*
+*Langue : [🇬🇧 English](Deadlock-API)*
 
 # 14. API Deadlock — Client REST & Rate Limiting
 

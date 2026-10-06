@@ -1,4 +1,4 @@
-*Langue : [???? English](Boon-System)*
+*Langue : [🇬🇧 English](Boon-System)*
 
 # 4. Système Boon — Parsing des replays .dem
 

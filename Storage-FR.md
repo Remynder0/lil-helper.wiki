@@ -1,4 +1,4 @@
-*Langue : [???? English](Storage-Persistence)*
+*Langue : [🇬🇧 English](Storage-Persistence)*
 
 # 13. Storage — Persistance crash-resilient
 

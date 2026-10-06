@@ -1,4 +1,4 @@
-*Language: [???? Fran�ais](Architecture-et-Tech-Stack-FR)*
+*Language: [🇫🇷 Français](Architecture-et-Tech-Stack-FR)*
 
 # 2. Architecture & Tech Stack
 

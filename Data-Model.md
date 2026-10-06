@@ -1,4 +1,4 @@
-*Language: [???? Fran�ais](Modeles-de-donnees-FR)*
+*Language: [🇫🇷 Français](Modeles-de-donnees-FR)*
 
 # 15. Data Model — Match & Types
 

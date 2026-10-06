@@ -1,4 +1,4 @@
-*Langue : [???? English](Draft-Advisor)*
+*Langue : [🇬🇧 English](Draft-Advisor)*
 
 # 8. Draft Advisor — Optimiseur combinatoire
 

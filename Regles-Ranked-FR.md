@@ -1,4 +1,4 @@
-*Langue : [???? English](Ranked-Rules)*
+*Langue : [🇬🇧 English](Ranked-Rules)*
 
 # 5. Règles du Ranked — Progression & Boucliers
 

@@ -1,4 +1,4 @@
-*Language: [???? Fran�ais](Live-Log-Watcher-FR)*
+*Language: [🇫🇷 Français](Live-Log-Watcher-FR)*
 
 # 11. Live Game Log Watcher — Source 2 Console
 
@@ -41,6 +41,6 @@ stateDiagram-v2
     Hideout --> Disconnected : Process closes
 ```
 
-Polling every **2.5 seconds**.
+*(Polling every 2.5 seconds with lossy UTF-8 conversion to prevent panics on binary Source 2 bytes).*
 
 ---

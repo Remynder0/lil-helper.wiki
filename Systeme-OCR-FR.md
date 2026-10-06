@@ -1,4 +1,4 @@
-*Langue : [???? English](OCR-System)*
+*Langue : [🇬🇧 English](OCR-System)*
 
 # 3. Système OCR — Scan de l'écran de jeu
 

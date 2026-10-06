@@ -1,4 +1,4 @@
-*Language: [Français](Home-FR)*
+*Language: [🇫🇷 Français](Home-FR)*
 
 # 1. Home — Overview
 
