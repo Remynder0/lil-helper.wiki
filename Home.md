@@ -2,7 +2,7 @@
 
 # 1. Home — Overview
 
-**Deadlock Draft & Match Analyzer** is an ultra-lightweight desktop application (**< 35 MB RAM**, zero FPS drop) designed as a companion for Valve's hero shooter/MOBA **Deadlock**.
+**Lil Helper — Deadlock Companion** is an ultra-lightweight desktop application (**< 35 MB RAM**, zero FPS drop) designed as a companion for Valve's hero shooter/MOBA **Deadlock**.
 
 ### Main Features
 
