@@ -2,7 +2,7 @@
 
 # 9. Draft Recommendations — Pick Scoring
 
-> **Key File**: [`draftRecommendations.ts`](file:///c:/dev/deadlock-analyse/src/services/analytics/draftRecommendations.ts)
+> **Key File**: [`draftRecommendations.ts`](file:///c:/dev/lil-helper/src/services/analytics/draftRecommendations.ts)
 
 ### Composite Score
 
@@ -24,6 +24,21 @@ if (totalGamesPiloted >= 30) {
   overallScore = Math.min(100, overallScore + 2);
 }
 ```
-**+2 point** bonus for heroes with 30+ matches (high confidence).
+
+**+2 point** bonus for heroes with 30+ matches played (high confidence).
+
+### Filtering
+
+- Only **representative** heroes (≥ 5/10 threshold) are recommended
+- Heroes already picked or banned are excluded
+- Primary reason is generated in natural language (e.g. "Counters Bebop & Haze (+15% WR)")
+
+### Recommendation Categories
+
+| Advantage | Meaning |
+|:---|:---|
+| `advantage ≥ +15%` and representative | **Strong Counter** |
+| `advantage ≤ -15%` and representative | **Hard Countered** (warning) |
+| `synergy ≥ +15%` and representative | **High Synergy** |
 
 ---

@@ -1,8 +1,19 @@
 *Langue : [🇬🇧 English](Deadlock-API)*
 
-# 14. API Deadlock — Client REST & Rate Limiting
+# 14. API Deadlock — Client REST Modulaire & Rate Limiting
 
-> **Fichier clé** : [`deadlockApi.ts`](file:///c:/dev/deadlock-analyse/src/services/deadlockApi.ts)
+> **Dossier clé** : [`src/services/api/`](file:///c:/dev/lil-helper/src/services/api/)
+
+### Architecture modulaire
+
+| Module | Responsabilité |
+|:---|:---|
+| [`apiClient.ts`](file:///c:/dev/lil-helper/src/services/api/apiClient.ts) | Client HTTP instrumenté (`apiFetch`), headers (`X-API-KEY`) et télémétrie |
+| [`steamSearch.ts`](file:///c:/dev/lil-helper/src/services/api/steamSearch.ts) | Extraction `SteamID64` / `AccountID` et recherche de profils Steam |
+| [`laneOutcome.ts`](file:///c:/dev/lil-helper/src/services/api/laneOutcome.ts) | Algorithme source-agnostique d'issue de lane (souls 12m/9m + timings Guardians) |
+| [`rankStanding.ts`](file:///c:/dev/lil-helper/src/services/api/rankStanding.ts) | Badge officiel, progression de subrank, boucliers et percentiles serveur |
+| [`deadlockApi.ts`](file:///c:/dev/lil-helper/src/services/api/deadlockApi.ts) | Synchronisation de l'historique ranked, enrichissement metadata et ré-exports |
+| [`apiLogger.ts`](file:///c:/dev/lil-helper/src/services/api/apiLogger.ts) | Buffer circulaire de télémétrie HTTP pour le Dashboard de Diagnostic |
 
 ### Endpoints utilisés
 
@@ -14,7 +25,7 @@
 | `/v1/players/{id}/rank` | GET | Badge, subrank, progression, shields |
 | `/v1/analytics/badge-distribution` | GET | Distribution globale des rangs (percentiles) |
 
-### Gestion des erreurs
+### Gestion des erreurs & Protections
 
 | Code HTTP | Diagnostic | Action |
 |:---:|:---|:---|
@@ -22,13 +33,9 @@
 | 404 | Match non trouvé | Tentative via `.dem` |
 | 429 | Rate limit (3 req/h/IP) | Cooldown avec `retryAfterSeconds` |
 | 503 | Steam coordinator down | Retry automatique (1.5s backoff) |
-| 5xx | Erreur serveur | Message d'erreur affiché |
 
-### Protections
-
-- **Cooldown UI** : 2 minutes entre chaque sync manuelle
-- **Batching** : Sync en chunks de 4 matchs parallèles
-- **API Key** : Support optionnel via `X-API-KEY` header
-- **Audit** : Chaque requête logguée dans `apiLogger.ts` (méthode, URL, status, durée)
+- **Cooldown UI** : 120 secondes (`MANUAL_API_REFRESH_COOLDOWN_SECONDS` dans [`config.ts`](file:///c:/dev/lil-helper/src/config.ts)) entre chaque sync manuelle.
+- **Batching** : Sync en chunks de 4 matchs parallèles.
+- **Audit** : Chaque requête est enregistrée dans `apiLogger.ts` et inspectable dans `ApiTelemetryPanel.tsx`.
 
 ---

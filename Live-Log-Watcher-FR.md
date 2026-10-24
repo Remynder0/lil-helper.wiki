@@ -2,7 +2,7 @@
 
 # 11. Live Game Log Watcher — Console Source 2
 
-> **Fichiers clés** : [`log_watcher.rs`](file:///c:/dev/deadlock-analyse/src-tauri/src/log_watcher.rs), [`logWatcher.ts`](file:///c:/dev/deadlock-analyse/src/services/logWatcher.ts), [`useDeadlockGameState.ts`](file:///c:/dev/deadlock-analyse/src/hooks/useDeadlockGameState.ts)
+> **Fichiers clés** : [`log_watcher.rs`](file:///c:/dev/lil-helper/src-tauri/src/log_watcher.rs), [`logWatcher.ts`](file:///c:/dev/lil-helper/src/services/logs/logWatcher.ts), [`useDeadlockGameState.ts`](file:///c:/dev/lil-helper/src/hooks/useDeadlockGameState.ts), [`ConsoleLogsPanel.tsx`](file:///c:/dev/lil-helper/src/components/logs/ConsoleLogsPanel.tsx)
 
 ### Détection automatique du chemin
 
@@ -33,11 +33,11 @@ let seek_offset = if file_len > max_bytes {
 |:---|:---|:---|
 | `match_id`, `connected to`, `entering lobby` | `match_found` | ID du match |
 | `hero`, `assigned_lane`, `citadel_player` | `hero_detected` | Héro et lane |
-| `VMDL Camera Pose Success` | hero_detected | Classe Source 2 du héro |
-| `OnGameStateChanged: GameInProgress` | status | État de la partie |
-| `Created physics for dl_hideout` | status | Détection du Hideout |
+| `VMDL Camera Pose Success` | `hero_detected` | Classe Source 2 du héro |
+| `OnGameStateChanged: GameInProgress` | `status` | État de la partie |
+| `Created physics for dl_hideout` | `status` | Détection du Hideout |
 
-### Machine à états du jeu
+### Machine à états & Polling adaptatif (`GAME_LOG_POLLING_CONFIG`)
 
 ```mermaid
 stateDiagram-v2
@@ -49,6 +49,10 @@ stateDiagram-v2
     Hideout --> Disconnected : Process closes
 ```
 
-Polling toutes les **2.5 secondes** via le hook `useDeadlockGameState`.
+Les intervalles de polling sont centralisés dans [`src/config.ts`](file:///c:/dev/lil-helper/src/config.ts) :
+- **En partie (`in_game` / `draft`)** : `2 000 ms`
+- **Au Hideout (`hideout`)** : `4 000 ms`
+- **Jeu fermé (`disconnected`)** : `10 000 ms`
+- **Fenêtre en arrière-plan** : `15 000 ms`
 
 ---

@@ -2,7 +2,7 @@
 
 # 8. Draft Advisor — Combinatorial Optimizer
 
-> **Key File**: [`draftAdvisor.ts`](file:///c:/dev/deadlock-analyse/src/services/analytics/draftAdvisor.ts)
+> **Key File**: [`draftAdvisor.ts`](file:///c:/dev/lil-helper/src/services/analytics/draftAdvisor.ts)
 
 ### Overview
 
@@ -12,7 +12,7 @@ The Draft Advisor evaluates **all possible combinations** of Picks + Lane Swaps:
 
 ### Weighted Lane Score
 
-$$\text{Score} = \frac{3.0 \times \text{Direct} + 2.0 \times \text{Duo} + 1.5 \times \text{GenEnemy} + 1.0 \times \text{GenAlly} + 1.0 \times \text{Base}}{\text{TotalWeight}}$$
+$$\text{Score} = \frac{3.0 \times \text{LaneVsDirect} + 2.0 \times \text{LanePartnerSyn} + 1.5 \times \text{GenVsEnemy} + 1.0 \times \text{GenAllySyn} + 1.0 \times \text{PersonalBaseline}}{\text{TotalWeight}}$$
 
 | Factor | Weight | Source |
 |:---|:---:|:---|
@@ -22,11 +22,26 @@ $$\text{Score} = \frac{3.0 \times \text{Direct} + 2.0 \times \text{Duo} + 1.5 \t
 | Global synergy with ally (fallback) | **1.0** | General ally synergy history |
 | Personal baseline winrate | **1.0** | Overall hero win rate |
 
+### 4 Possible Action Types
+
+| Type | Description |
+|:---|:---|
+| `stay_current` | Keep the current hero and assigned lane |
+| `switch_hero_only` | Switch hero, stay in the same lane |
+| `swap_lane_only` | Request a lane swap with a teammate |
+| `swap_lane_and_switch_hero` | Switch hero AND swap lane with a teammate |
+
 ### Two Final Options
 
 | Option | Description | Control |
 |:---|:---|:---|
 | **Option 1** | Absolute best action (all permutations) | May require teammate approval |
 | **Option 2** | Best action **without swap** | 100% under your control |
+
+### Result Sorting
+
+1. Priority to **representative** actions (≥ threshold matches)
+2. Then sorted by **projected win rate** descending
+3. Tie-breaker: prefer actions **without lane swap**
 
 ---

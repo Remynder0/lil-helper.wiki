@@ -2,7 +2,7 @@
 
 # 9. Draft Recommendations — Scoring des picks
 
-> **Fichier clé** : [`draftRecommendations.ts`](file:///c:/dev/deadlock-analyse/src/services/analytics/draftRecommendations.ts)
+> **Fichier clé** : [`draftRecommendations.ts`](file:///c:/dev/lil-helper/src/services/analytics/draftRecommendations.ts)
 
 ### Score composite
 

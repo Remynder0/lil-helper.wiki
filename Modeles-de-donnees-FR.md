@@ -2,7 +2,7 @@
 
 # 15. Modèle de données — Match & Types
 
-> **Fichier clé** : [`match.ts`](file:///c:/dev/deadlock-analyse/src/types/match.ts)
+> **Fichier clé** : [`match.ts`](file:///c:/dev/lil-helper/src/types/match.ts)
 
 ### Interface Match
 

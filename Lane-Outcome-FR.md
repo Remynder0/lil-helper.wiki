@@ -2,7 +2,7 @@
 
 # 6. Règle de Lane Outcome — Heuristique de résultat de lane
 
-> **Fichier clé** : [`deadlockApi.ts`](file:///c:/dev/deadlock-analyse/src/services/deadlockApi.ts) — fonction `computeLaneOutcome`
+> **Fichier clé** : [`laneOutcome.ts`](file:///c:/dev/lil-helper/src/services/api/laneOutcome.ts) — fonctions `computeLaneOutcome` & `calculateLaneOutcome`
 
 ### Algorithme de décision
 
@@ -41,11 +41,11 @@ flowchart TD
 
 ### Guardian avantage
 
-```
+```text
 guardianTimeAdvantage = myGuardianDeathTime − enemyGuardianDeathTime
 ```
 
-*(Il s'agit strictement des Gardiens de la lane assignée au joueur, pas de tous les Gardiens de la carte)*
+*(Il s'agit strictement des Gardiens de la lane assignée au joueur, pas de tous les Gardiens de la carte).*
 
 - **Positif** = notre guardian a survécu plus longtemps (bon)
 - **Négatif** = notre guardian est tombé en premier (mauvais)

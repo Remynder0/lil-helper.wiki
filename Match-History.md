@@ -2,19 +2,43 @@
 
 # 12. Match History — Tracking & Recovery
 
-> **Key File**: [`matchQueue.ts`](file:///c:/dev/deadlock-analyse/src/services/matchQueue.ts)
+> **Key Files**: [`matchQueue.ts`](file:///c:/dev/lil-helper/src/services/logs/matchQueue.ts), [`HistoryList.tsx`](file:///c:/dev/lil-helper/src/components/history/HistoryList.tsx), [`HistoryRankStandingCards.tsx`](file:///c:/dev/lil-helper/src/components/history/HistoryRankStandingCards.tsx), [`HistoryMatchCard.tsx`](file:///c:/dev/lil-helper/src/components/history/HistoryMatchCard.tsx), [`ReplayRecoveryModal.tsx`](file:///c:/dev/lil-helper/src/components/history/ReplayRecoveryModal.tsx)
 
 ### History Statuses
 
 | Status | Description |
 |:---|:---|
-| `pending` | Detected, waiting for sync |
+| `pending` | Detected in `console.log` or manually queued, waiting for sync |
 | `syncing` | Sync in progress |
 | `synced` | Successfully synced ✅ |
-| `failed` | Sync failed (rate limit, 503, etc.) |
-| `not_ranked` | Non-ranked match (automatically deleted from history) |
+| `failed` | Sync failed (rate limit, 503, or not yet indexed) |
+| `not_ranked` | Non-ranked / casual match |
+
+### Blocked Match Rule (> 5h)
+
+```typescript
+export function isMatchBlocked(match: QueuedMatch, now = Date.now()): boolean {
+  return match.status !== 'synced' && (now - match.detectedAt >= FIVE_HOURS_MS);
+}
+```
 
 > [!WARNING]
-> A match is considered **blocked** if it was detected **more than 5 hours ago** and hasn't synced. The UI offers recovery via `.dem` parsing. Additionally, clicking "Sync" attempts to sync all pending matches in the history alongside fetching new matches.
+> A match is considered **blocked** if it was detected **more than 5 hours ago** (`FIVE_HOURS_MS`) and hasn't been indexed by the Valve API yet. Clicking "Synchronize" on a blocked match opens [`ReplayRecoveryModal.tsx`](file:///c:/dev/lil-helper/src/components/history/ReplayRecoveryModal.tsx) for offline `.dem` replay parsing.
+
+### Pub/Sub Pattern
+
+```typescript
+const listeners = new Set<QueueListener>();
+export function subscribeToMatchQueue(callback: QueueListener): () => void;
+```
+
+### Elapsed Duration Format
+
+```text
+≥ 1 day    : "7d 2h 15m"
+≥ 1 hour   : "3h 45m"
+< 1 hour   : "12m"
+< 1 minute : "< 1m"
+```
 
 ---

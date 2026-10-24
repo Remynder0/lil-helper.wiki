@@ -2,7 +2,7 @@
 
 # 16. Règles de Validation — Draft Input
 
-> **Fichier clé** : [`match.ts`](file:///c:/dev/deadlock-analyse/src/types/match.ts) — fonction `validateMatchInput`
+> **Fichier clé** : [`match.ts`](file:///c:/dev/lil-helper/src/types/match.ts) — fonction `validateMatchInput`
 
 ### Règles strictes
 

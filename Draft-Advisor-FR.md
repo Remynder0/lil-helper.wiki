@@ -2,7 +2,7 @@
 
 # 8. Draft Advisor — Optimiseur combinatoire
 
-> **Fichier clé** : [`draftAdvisor.ts`](file:///c:/dev/deadlock-analyse/src/services/analytics/draftAdvisor.ts)
+> **Fichier clé** : [`draftAdvisor.ts`](file:///c:/dev/lil-helper/src/services/analytics/draftAdvisor.ts)
 
 ### Vue d'ensemble
 

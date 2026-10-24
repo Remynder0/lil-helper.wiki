@@ -2,7 +2,7 @@
 
 # 4. Boon System — .dem Replay Parsing
 
-> **Key Files**: [`dem_parser.rs`](file:///c:/dev/deadlock-analyse/src-tauri/src/dem_parser.rs), [`demTypes.ts`](file:///c:/dev/deadlock-analyse/src/types/demTypes.ts), [`useDemParser.ts`](file:///c:/dev/deadlock-analyse/src/hooks/useDemParser.ts)
+> **Key Files**: [`dem_parser.rs`](file:///c:/dev/lil-helper/src-tauri/src/dem_parser.rs), [`demTypes.ts`](file:///c:/dev/lil-helper/src/types/demTypes.ts), [`useDemParser.ts`](file:///c:/dev/lil-helper/src/hooks/useDemParser.ts)
 
 ### When is it used?
 

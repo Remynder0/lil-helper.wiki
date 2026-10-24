@@ -2,7 +2,7 @@
 
 # 3. OCR System — Game Screen Scan
 
-> **Key Files**: [`screen_ocr.rs`](file:///c:/dev/deadlock-analyse/src-tauri/src/screen_ocr.rs), [`screenOcr.ts`](file:///c:/dev/deadlock-analyse/src/services/screenOcr.ts), [`ocrHistory.ts`](file:///c:/dev/deadlock-analyse/src/services/ocrHistory.ts)
+> **Key Files**: [`screen_ocr.rs`](file:///c:/dev/lil-helper/src-tauri/src/screen_ocr.rs), [`screenOcr.ts`](file:///c:/dev/lil-helper/src/services/ocr/screenOcr.ts), [`ocrDictionaries.ts`](file:///c:/dev/lil-helper/src/services/ocr/ocrDictionaries.ts), [`ocrHistory.ts`](file:///c:/dev/lil-helper/src/services/ocr/ocrHistory.ts)
 
 ### Full Pipeline
 

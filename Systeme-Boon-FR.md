@@ -2,7 +2,7 @@
 
 # 4. Système Boon — Parsing des replays .dem
 
-> **Fichiers clés** : [`dem_parser.rs`](file:///c:/dev/deadlock-analyse/src-tauri/src/dem_parser.rs), [`demTypes.ts`](file:///c:/dev/deadlock-analyse/src/types/demTypes.ts), [`useDemParser.ts`](file:///c:/dev/deadlock-analyse/src/hooks/useDemParser.ts)
+> **Fichiers clés** : [`dem_parser.rs`](file:///c:/dev/lil-helper/src-tauri/src/dem_parser.rs), [`demTypes.ts`](file:///c:/dev/lil-helper/src/types/demTypes.ts), [`useDemParser.ts`](file:///c:/dev/lil-helper/src/hooks/useDemParser.ts)
 
 ### Quand est-il utilisé ?
 
@@ -10,7 +10,7 @@ Le parser `.dem` est activé quand :
 - L'API Deadlock retourne **HTTP 429** (quota épuisé : 3 requêtes/heure/IP)
 - L'API retourne **HTTP 503** (Steam coordinator down)
 - Le match n'est pas trouvé dans l'historique API (**404**)
-- Le match est **bloqué depuis > 24h** dans la queue
+- Le match est **bloqué depuis > 5h** dans la queue
 
 ### Pipeline de parsing
 

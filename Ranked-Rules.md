@@ -1,14 +1,15 @@
 *Language: [🇫🇷 Français](Regles-Ranked-FR)*
 
-# 5. Ranked Rules — Progression & Shields
+# 5. Ranked Rules — Progression, Shields & Chart
 
-> **Key File**: [`rankedCalculator.ts`](file:///c:/dev/deadlock-analyse/src/services/rankedCalculator.ts)
+> **Key Files**: [`rankedCalculator.ts`](file:///c:/dev/lil-helper/src/services/ranked/rankedCalculator.ts), [`rankedChart.ts`](file:///c:/dev/lil-helper/src/services/ranked/rankedChart.ts), [`RankedProgressionChart.tsx`](file:///c:/dev/lil-helper/src/components/ranked/RankedProgressionChart.tsx)
 
-### Rank Structure
+### Rank Structure & Flat Progress Ladder
 
-- Each **tier** contains **6 subranks** (I to VI)
-- Each **subrank** = **1,000 points** (6,000 points per full tier)
-- Badge = `tier * 10 + subrank` (e.g. badge `13` = tier 1, subrank 3)
+- **11 Tiers**: Initiate (`1`), Seeker (`2`), Alchemist (`3`), Arcanist (`4`), Ritualist (`5`), Emissary (`6`), Archon (`7`), Oracle (`8`), Phantom (`9`), Ascendant (`10`), Eternus (`11`).
+- Each **tier** contains **6 subranks** (`I` to `VI`).
+- Each **subrank** = **1,000 points** (`6,000` points per full tier).
+- Badge = `tier * 10 + subrank` (e.g. badge `85` = Oracle V, starting at `46,000` points; Eternus I starts at `60,000` points).
 
 ### Win Streak Points System
 
@@ -21,19 +22,23 @@
 | 5th | +410 |
 | 6th+ | +430 |
 
-### Defeats
+```typescript
+export const WINSTREAK_POINTS: readonly number[] = [300, 300, 370, 390, 410, 430];
+```
 
-- **Standard loss**: −300 points
-- Total points **cannot** drop below 0.
+### Defeats & Demotion Shield Mechanism
 
-### Demotion Shield Mechanism
+- **Standard loss**: −300 points (total points cannot drop below 0).
+- When a loss would drop the player below their current **subrank floor** (`Math.floor(initialProgress / 1000) * 1000`):
+  - If **shields > 0**: 1 shield is consumed, and progress is clamped at `subrankFloor` (effective loss is reduced to `subrankFloor - initialProgress`).
+  - If **shields === 0**: no shield can be consumed; the player takes the full **−300** demotion into the lower subrank and their shields reset to **2**.
 
 ```mermaid
 flowchart TD
-    LOSS["Defeat (-300 pts)"] --> CHECK{"Points above<br/>floor < 300?"}
+    LOSS["Defeat (-300 pts)"] --> CHECK{"Points above<br/>subrank floor < 300?"}
     CHECK -->|Yes| SHIELD{"Shields > 0?"}
-    SHIELD -->|Yes| CONSUME["Shield consumed ✨<br/>Points = subrank floor<br/>Effective loss limited"]
-    SHIELD -->|No| DEMOTE["Demotion ⬇️<br/>Full -300 loss"]
+    SHIELD -->|Yes| CONSUME["Shield consumed ✨<br/>Points clamped at subrank floor<br/>Shields = Shields - 1"]
+    SHIELD -->|No| DEMOTE["Demotion ⬇️<br/>Full -300 loss<br/>Shields reset to 2"]
     CHECK -->|No| NORMAL["Normal loss<br/>-300 points"]
 ```
 
@@ -43,13 +48,34 @@ flowchart TD
 const subrankFloor = Math.floor(initialProgress / 1000) * 1000;
 ```
 
-#### Shield Allocation
+#### Shield Allocation Rules
 
-| Event | Shields Granted |
+| Event | Shields Set To |
 |:---|:---:|
-| **Promotion** to subrank 1 of a new tier | **5** shields |
-| **Promotion** to any other subrank | **2** shields |
-| **Demotion** to subrank 1 | **5** shields |
-| **Demotion** to any other subrank | **2** shields |
+| **Promotion** to **Subrank I or Subrank II** (`newSubrank === 1 \|\| newSubrank === 2`) | **5** shields |
+| **Promotion** to **Subranks III–VI** (`newSubrank >= 3`) | **2** shields |
+| **Demotion** to a lower subrank (when losing at floor with 0 shields) | **2** shields |
+
+### Calculating Win Streak Before a Match
+
+```typescript
+export function calculateWinStreakBefore(matchDate: string, allMatches: Match[]): number {
+  const sorted = allMatches
+    .filter((m) => m.date < matchDate && m.result !== 'cancel')
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  let streak = 0;
+  for (const m of sorted) {
+    if (m.result === 'win') streak++;
+    else break;
+  }
+  return streak;
+}
+```
+
+### Chart Reconstruction & Dynamic Gap Detection (`rankedChart.ts`)
+
+1. **Backward Pass from Official API Anchor**: When official `rankedProgress` snapshots exist, `buildChartMatchPoints` reconstructs intermediate matches backward from the latest anchor so historical badges align with actual in-game standing.
+2. **Missing Matches Gap Detection (`isGapBefore`)**: If two consecutive recorded matches have a progress discrepancy that does not match the expected win/loss delta (indicating unrecorded games occurred between them), the chart automatically connects them with a **dashed line** and expands their horizontal spacing (`TIMELINE_GAP_SPACING_EXPANSION_MULTIPLIER = 2.2`).
 
 ---

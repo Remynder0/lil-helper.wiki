@@ -2,11 +2,11 @@
 
 # 6. Lane Outcome Rule — Heuristics
 
-> **Key File**: [`deadlockApi.ts`](file:///c:/dev/deadlock-analyse/src/services/deadlockApi.ts) — `computeLaneOutcome`
+> **Key File**: [`laneOutcome.ts`](file:///c:/dev/lil-helper/src/services/api/laneOutcome.ts) — `computeLaneOutcome` & `calculateLaneOutcome`
 
 ### Decision Algorithm
 
-The heuristic is **source-agnostic**: it works identically with API data and `.dem` data.
+The heuristic is **source-agnostic**: it works identically with Deadlock API metadata and offline `.dem` replay data.
 
 ```mermaid
 flowchart TD
@@ -22,19 +22,32 @@ flowchart TD
     R3 -->|No| EVEN["⚖️ Lane Even"]
 ```
 
-### Guardian Advantage
+### Detailed Rules
 
-```
-guardianTimeAdvantage = myGuardianDeathTime − enemyGuardianDeathTime
-```
-*(Note: This strictly compares the Tier 1 Guardians on the player's specific lane, not the entire map)*
-
-- **Positive** = our guardian survived longer (good)
-- **Negative** = our guardian fell first (bad)
+| # | Condition | Result |
+|:---:|:---|:---:|
+| 1 | Soul difference ≥ **5,000** | **Won** |
+| 1 | Soul difference ≤ **−5,000** | **Lost** |
+| 2 | Guardian advantage ≥ **240s** (4 min) | **Won** |
+| 2 | Guardian advantage ≤ **−240s** | **Lost** |
+| 3 | Soul diff ≥ **3,000** AND Guardian advantage ≥ **120s** (2 min) | **Won** |
+| 3 | Soul diff ≤ **−3,000** AND Guardian advantage ≤ **−120s** | **Lost** |
+| 4 | Otherwise | **Even** |
 
 ### Reference Timestamp
 
 - **Preferred**: T = 720s (12 minutes)
 - **Fallback**: T = 540s (9 minutes) if 12-min data is unavailable
+
+### Guardian Advantage
+
+```text
+guardianTimeAdvantage = myGuardianDeathTime − enemyGuardianDeathTime
+```
+
+*(Note: This strictly compares the Tier 1 Guardians on the player's specific lane, not the entire map).*
+
+- **Positive** = our guardian survived longer (good)
+- **Negative** = our guardian fell first (bad)
 
 ---

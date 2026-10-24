@@ -2,7 +2,7 @@
 
 # 7. Règle de Representativité — La règle des 5/10
 
-> **Fichier clé** : [`global.ts`](file:///c:/dev/deadlock-analyse/src/services/analytics/global.ts)
+> **Fichiers clés** : [`global.ts`](file:///c:/dev/lil-helper/src/services/analytics/global.ts), [`config.ts`](file:///c:/dev/lil-helper/src/config.ts) (`ANALYTICS_SAMPLE_CONFIG`)
 
 ### Seuils de représentativité (matchups/synergies)
 

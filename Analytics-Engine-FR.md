@@ -2,7 +2,7 @@
 
 # 10. Analytics Engine — Matchups, Synergies & Lanes
 
-> **Fichiers clés** : [`matchups.ts`](file:///c:/dev/deadlock-analyse/src/services/analytics/matchups.ts), [`lanes.ts`](file:///c:/dev/deadlock-analyse/src/services/analytics/lanes.ts), [`global.ts`](file:///c:/dev/deadlock-analyse/src/services/analytics/global.ts)
+> **Fichiers clés** : [`matchups.ts`](file:///c:/dev/lil-helper/src/services/analytics/matchups.ts), [`lanes.ts`](file:///c:/dev/lil-helper/src/services/analytics/lanes.ts), [`global.ts`](file:///c:/dev/lil-helper/src/services/analytics/global.ts), [`cache.ts`](file:///c:/dev/lil-helper/src/services/analytics/cache.ts), [`HeroMatchupsAndSynergiesView.tsx`](file:///c:/dev/lil-helper/src/components/analytics/HeroMatchupsAndSynergiesView.tsx)
 
 ### Global Stats
 

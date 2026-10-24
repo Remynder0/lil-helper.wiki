@@ -1,41 +1,33 @@
 *Langue : [🇬🇧 English](Storage-Persistence)*
 
-# 13. Storage — Persistance crash-resilient
+# 13. Storage — Persistance locale crash-resilient & Cloud Sync
 
-> **Fichier clé** : [`storage.rs`](file:///c:/dev/deadlock-analyse/src-tauri/src/storage.rs)
+> **Fichiers clés** : [`storage.rs`](file:///c:/dev/lil-helper/src-tauri/src/storage.rs), [`storage.ts`](file:///c:/dev/lil-helper/src/services/storage/storage.ts), [`cloudSync.ts`](file:///c:/dev/lil-helper/src/services/storage/cloudSync.ts)
 
-### Garanties
+### Garanties de persistance locale (`storage.rs`)
 
-1. **Thread Safety** : `static STORAGE_MUTEX: Mutex<()>` synchronise tous les accès
-2. **Écriture atomique** : Jamais d'écriture directe dans le fichier principal
-3. **Backup automatique** : `.bak` créé à chaque écriture
-4. **Récupération crash** : Restauration automatique depuis `.bak` si le fichier principal est corrompu
-5. **Quarantaine** : Les fichiers irrécupérables sont renommés `.corrupt.<timestamp>`
+1. **Isolation multi-comptes** : Les matchs sont stockés par compte Steam dans `deadlock_matches_{accountId}.json` (avec migration automatique depuis l'ancien `deadlock_matches.json`).
+2. **Thread Safety** : `static STORAGE_MUTEX: Mutex<()>` synchronise tous les accès disque.
+3. **Écriture atomique** : Écriture préalable dans `.tmp.{timestamp}` avant renommage atomique.
+4. **Backup & Récupération automatique** : `.bak` créé à chaque écriture et restauré automatiquement en cas de corruption.
+5. **Quarantaine** : Les fichiers irrécupérables sont isolés sous `.corrupt.<timestamp>`.
 
 ### Algorithme d'écriture atomique
 
 ```mermaid
 flowchart TD
-    A["Données à sauvegarder"] --> B["1. Écrire dans .tmp.{timestamp}"]
+    A["Données à sauvegarder (account_id)"] --> B["1. Écrire dans .tmp.{timestamp}"]
     B --> C["2. flush() + sync_all()"]
     C --> D["3. Copier fichier actuel → .bak"]
-    D --> E["4. rename(.tmp → fichier principal)"]
+    D --> E["4. rename(.tmp → deadlock_matches_{id}.json)"]
     E --> F["✅ Sauvegarde terminée"]
     E -->|"Échec rename (Windows)"| G["5. remove fichier principal"]
     G --> H["6. retry rename(.tmp → fichier principal)"]
 ```
 
-### Récupération automatique
+### Synchronisation bidirectionnelle Supabase Cloud (`cloudSync.ts`)
 
-```mermaid
-flowchart TD
-    LOAD["Charger deadlock_matches.json"] --> PARSE{"Parse JSON ?"}
-    PARSE -->|OK| SUCCESS["✅ Données chargées"]
-    PARSE -->|Erreur| BAK{"Backup .bak existe ?"}
-    BAK -->|Oui| PARSE_BAK{"Parse .bak ?"}
-    PARSE_BAK -->|OK| RESTORE["✅ Restauré depuis backup"]
-    PARSE_BAK -->|Erreur| QUARANTINE["⚠️ Quarantaine .corrupt.{ts}"]
-    BAK -->|Non| EMPTY["Retourne liste vide"]
-```
+- **Upsert & Fusion** : Envoie les matchs locaux vers Supabase (table `matches`) et fusionne les matchs distants dans le stockage local (`syncMatchesWithCloud`).
+- **File d'attente Offline** : Si une sauvegarde ou suppression échoue hors-ligne, l'opération est mise en attente dans `deadlock_cloud_pending_sync_v1` et rejouée automatiquement à la reconnexion.
 
 ---
