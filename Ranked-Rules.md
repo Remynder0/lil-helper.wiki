@@ -55,6 +55,25 @@ const subrankFloor = Math.floor(initialProgress / 1000) * 1000;
 | **Promotion** to **Subrank I or Subrank II** (`newSubrank === 1 \|\| newSubrank === 2`) | **5** shields |
 | **Promotion** to **Subranks III–VI** (`newSubrank >= 3`) | **2** shields |
 | **Demotion** to a lower subrank (when losing at floor with 0 shields) | **2** shields |
+| Any rank **above Eternus I** (Eternus II–VI) | **0** shields (percentile ladder, no shield system) |
+
+```typescript
+// rankedChart.ts
+export function getMaxShieldsForRank(rank: number, subrank: number): number;
+// rank === 11 && subrank > 1 → 0 · subrank I/II (incl. Eternus I) → 5 · subrank III–VI → 2
+```
+
+> [!NOTE]
+> A floor loss is only treated as consuming a shield when the API did not explicitly report `consumed_demotion_protection: false`, and either the delta was clamped to 0 at the floor or a partial loss (< 300 pts) was absorbed by it. Promotion / demotion detection uses the **pre-match** progress (`initial_display_rank` is the badge *before* the match) to avoid off-by-one shield offsets.
+
+### Eternus Display
+
+- From Eternus, progression is shown as **absolute ladder points** rather than points within the subrank.
+- Within Eternus (e.g. Eternus II → Eternus I), no subrank shield-reset badge is drawn on the curve.
+
+### Seasons
+
+These rules describe **Season 1** (300-point base). Season 2 uses a 350-point base and new rules that are **not implemented yet** — Season 2 matches are not recorded. See [Ranked Seasons](Ranked-Seasons).
 
 ### Calculating Win Streak Before a Match
 

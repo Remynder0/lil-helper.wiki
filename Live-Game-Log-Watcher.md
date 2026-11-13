@@ -3,6 +3,8 @@
 # 11. Live Game Log Watcher — Source 2 Console
 
 > **Key Files**: [`log_watcher.rs`](file:///c:/dev/lil-helper/src-tauri/src/log_watcher.rs), [`logWatcher.ts`](file:///c:/dev/lil-helper/src/services/logs/logWatcher.ts), [`useDeadlockGameState.ts`](file:///c:/dev/lil-helper/src/hooks/useDeadlockGameState.ts), [`ConsoleLogsPanel.tsx`](file:///c:/dev/lil-helper/src/components/logs/ConsoleLogsPanel.tsx)
+>
+> **Note**: While live detection runs in the background for all users (driving the Hideout quote visibility and auto-Draft switch), the Diagnostic Dashboard (`logs` tab) is restricted to [Developer Mode](Developer-Mode), and Season 2 match IDs are filtered before queuing.
 
 ### Auto-Path Detection
 

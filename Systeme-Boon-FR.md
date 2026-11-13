@@ -27,9 +27,14 @@ flowchart TD
 
 ### Données extraites
 
+### Améliorations d'extraction (`boon-deadlock` 0.15)
+
+- **Slot joueur (`player_slot`)** : Extrait depuis `m_nPlayerSlot` (avec fallback sur `m_iPlayerID`) et persisté dans `MatchRecord` / `Match`.
+- **Tri déterministe** : Les listes `allies` et `enemies` sont triées par `start_lane` pour garantir un ordre reproductible.
+
 | Donnée | Source dans le replay | Description |
 |:---|:---|:---|
-| **Joueurs** | `CCitadelPlayerController` @ tick 1000 | 12 joueurs avec heroes, équipes, lanes |
+| **Joueurs** | `CCitadelPlayerController` @ tick 1000 | 12 joueurs avec heroes, équipes, lanes, `player_slot` |
 | **Équipes** | `m_iTeamNum` | 2 = The Hidden King, 3 = The Archmother |
 | **Steam ID** | `m_steamID` | Converti en Account ID : `steamId - 76561197960265728` |
 | **Lane** | `m_nAssignedLane` | 1 = Yellow, 4 = Blue, 6 = Green |

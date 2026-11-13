@@ -55,6 +55,25 @@ const subrankFloor = Math.floor(initialProgress / 1000) * 1000;
 | **Promotion** vers **Subrank I ou Subrank II** (`newSubrank === 1 \|\| newSubrank === 2`) | **5** boucliers |
 | **Promotion** vers **Subrank III à VI** (`newSubrank >= 3`) | **2** boucliers |
 | **Rétrogradation** vers un subrank inférieur (défaite au plancher avec 0 bouclier) | **2** boucliers |
+| Tout rang **au-dessus d'Eternus I** (Eternus II à VI) | **0** bouclier (ladder au percentile, pas de système de boucliers) |
+
+```typescript
+// rankedChart.ts
+export function getMaxShieldsForRank(rank: number, subrank: number): number;
+// rank === 11 && subrank > 1 → 0 · subrank I/II (incl. Eternus I) → 5 · subrank III–VI → 2
+```
+
+> [!NOTE]
+> Une défaite au plancher n'est considérée comme consommant un bouclier que si l'API n'a pas explicitement renvoyé `consumed_demotion_protection: false`, et que le delta a été ramené à 0 au plancher ou qu'une perte partielle (< 300 pts) a été absorbée. La détection promotion / rétrogradation se base sur la progression **avant le match** (`initial_display_rank` est le badge *avant* la partie) pour éviter les décalages de boucliers.
+
+### Affichage Eternus
+
+- À partir d'Eternus, la progression est affichée en **points absolus du ladder** et non en points dans le subrank.
+- À l'intérieur d'Eternus (ex : Eternus II → Eternus I), aucun badge de reset de boucliers n'est dessiné sur la courbe.
+
+### Saisons
+
+Ces règles décrivent la **Saison 1** (base de 300 points). La Saison 2 utilise une base de 350 points et de nouvelles règles **pas encore implémentées** — les matchs de Saison 2 ne sont pas enregistrés. Voir [Saisons Ranked](Saisons-Ranked-FR).
 
 ### Calcul de la win streak avant un match
 

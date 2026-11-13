@@ -24,6 +24,8 @@ export function isMatchBlocked(match: QueuedMatch, now = Date.now()): boolean {
 
 > [!WARNING]
 > Un match est considéré **bloqué** s'il a été détecté il y a **plus de 5 heures** (`FIVE_HOURS_MS`) et n'a pas encore été indexé par l'API Valve. Cliquer sur "Synchronize" ouvre alors [`ReplayRecoveryModal.tsx`](file:///c:/dev/lil-helper/src/components/history/ReplayRecoveryModal.tsx) pour récupérer le match hors-ligne via le fichier replay `.dem`.
+>
+> **Protection Saison 2** : [`addMatchToQueue`](file:///c:/dev/lil-helper/src/services/logs/matchQueue.ts) rejette immédiatement tout match de Saison 2, [`HistoryList.tsx`](file:///c:/dev/lil-helper/src/components/history/HistoryList.tsx) s'arrête sans ouvrir la récupération sur `season_2_blocked`, et le filtrage s'appuie sur la barre unifiée [`HeroFilter.tsx`](file:///c:/dev/lil-helper/src/components/HeroFilter.tsx) (matchs ranked Saison 1 uniquement).
 
 ### Pattern pub/sub
 

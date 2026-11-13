@@ -27,9 +27,14 @@ flowchart TD
 
 ### Extracted Data
 
+### Extraction Improvements (`boon-deadlock` 0.15)
+
+- **Player Slot (`player_slot`)**: Extracted from `m_nPlayerSlot` (or `m_iPlayerID` fallback) and persisted onto `MatchRecord` / `Match`.
+- **Deterministic Ordering**: Both `allies` and `enemies` arrays are sorted by `start_lane` so roster positions remain stable across imports.
+
 | Data | Source in replay | Description |
 |:---|:---|:---|
-| **Players** | `CCitadelPlayerController` @ tick 1000 | 12 players with heroes, teams, lanes |
+| **Players** | `CCitadelPlayerController` @ tick 1000 | 12 players with heroes, teams, lanes, `player_slot` |
 | **Teams** | `m_iTeamNum` | 2 = The Hidden King, 3 = The Archmother |
 | **Steam ID** | `m_steamID` | Converted to Account ID: `steamId - 76561197960265728` |
 | **Lane** | `m_nAssignedLane` | 1 = Yellow, 4 = Blue, 6 = Green |

@@ -20,7 +20,7 @@
 | Endpoint | Méthode | Description |
 |:---|:---:|:---|
 | `/v1/players/steam-search` | GET | Recherche de profils Steam par pseudo/ID |
-| `/v1/players/{id}/match-history` | GET | Historique filtré `match_mode === 4` (ranked) |
+| `/v1/players/{id}/match-history` | GET | Historique filtré `match_mode === 4` (ranked) **et Saison 1 uniquement** (`!isSeason2Match`) |
 | `/v1/matches/{id}/metadata` | GET | 12 joueurs, timeline, objectifs, ranked data |
 | `/v1/players/{id}/rank` | GET | Badge, subrank, progression, shields |
 | `/v1/analytics/badge-distribution` | GET | Distribution globale des rangs (percentiles) |
@@ -33,6 +33,27 @@
 | 404 | Match non trouvé | Tentative via `.dem` |
 | 429 | Rate limit (3 req/h/IP) | Cooldown avec `retryAfterSeconds` |
 | 503 | Steam coordinator down | Retry automatique (1.5s backoff) |
+
+### Diagnostics d'import d'un match (`fetchSingleMatchResultById`)
+
+| `error` | Signification | Traitement file / UI |
+|:---|:---|:---|
+| `not_ranked` | Le match existe mais `match_mode !== 4` | Statut `not_ranked`, retiré de la file |
+| `season_2_blocked` | Match ranked appartenant à la **Saison 2** | Statut `failed` avec explication, retiré de la file, pas de fallback replay |
+| `not_in_match` | Le compte connecté n'a pas joué ce match | Statut `failed`, retiré de la file |
+| `rate_limited` | HTTP 429 | Statut `failed` jusqu'à `retryAfterSeconds` |
+| `steam_unavailable` / `not_found` / `server_error` / `network_error` | Transitoire ou pas encore indexé | Conservé dans la file comme incomplet (retry ou récupération `.dem`) |
+
+### Politique de refresh manuel uniquement
+
+- L'API n'est **jamais appelée automatiquement** (aucune sync à la connexion du profil ni au démarrage). Le bouton refresh du header est le seul déclencheur.
+- Les résultats API ont la **priorité de stockage la plus basse** : ils n'écrasent jamais les données locales ou SupaCloud (voir [Storage](Storage-FR)).
+- `backfillRankedDataForMatches` ignore les matchs de Saison 2.
+
+### Spécificités du rang (`rankStanding.ts`)
+
+- **Eternus** (`rank === 11` ou progression flat ≥ 70 000) : la progression est affichée en **points absolus du ladder** (`progressMax = 0`) au lieu de `progress % 1000`.
+- **Au-dessus d'Eternus I** (`rank === 11 && subrank > 1`) : les boucliers sont forcés à **0** (ladder au percentile, pas de système de boucliers).
 
 - **Cooldown UI** : 120 secondes (`MANUAL_API_REFRESH_COOLDOWN_SECONDS` dans [`config.ts`](file:///c:/dev/lil-helper/src/config.ts)) entre chaque sync manuelle.
 - **Batching** : Sync en chunks de 4 matchs parallèles.

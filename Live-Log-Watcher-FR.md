@@ -3,6 +3,8 @@
 # 11. Live Game Log Watcher — Console Source 2
 
 > **Fichiers clés** : [`log_watcher.rs`](file:///c:/dev/lil-helper/src-tauri/src/log_watcher.rs), [`logWatcher.ts`](file:///c:/dev/lil-helper/src/services/logs/logWatcher.ts), [`useDeadlockGameState.ts`](file:///c:/dev/lil-helper/src/hooks/useDeadlockGameState.ts), [`ConsoleLogsPanel.tsx`](file:///c:/dev/lil-helper/src/components/logs/ConsoleLogsPanel.tsx)
+>
+> **Note** : La détection en direct s'exécute en arrière-plan pour tous les utilisateurs (visibilité de la citation du Hideout et bascule auto vers le Draft), mais le Dashboard de Diagnostic (onglet `logs`) est réservé au [Mode Développeur](Mode-Developpeur-FR) et les matchs de Saison 2 sont filtrés avant mise en file d'attente.
 
 ### Détection automatique du chemin
 
