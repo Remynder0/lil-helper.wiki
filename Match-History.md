@@ -17,13 +17,16 @@
 ### Blocked Match Rule (> 5h)
 
 ```typescript
-export function isMatchBlocked(match: QueuedMatch, now = Date.now()): boolean {
-  return match.status !== 'synced' && (now - match.detectedAt >= FIVE_HOURS_MS);
-}
+// matchQueue.ts
+export const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
+
+// HistoryList.tsx (handleSyncIncompleteMatch)
+const elapsedMs = Date.now() - new Date(m.date).getTime();
+const isOlderThan5h = elapsedMs >= FIVE_HOURS_MS;
 ```
 
 > [!WARNING]
-> A match is considered **blocked** if it was detected **more than 5 hours ago** (`FIVE_HOURS_MS`) and hasn't been indexed by the Valve API yet. Clicking "Synchronize" on a blocked match opens [`ReplayRecoveryModal.tsx`](file:///c:/dev/lil-helper/src/components/history/ReplayRecoveryModal.tsx) for offline `.dem` replay parsing.
+> An incomplete match is considered **blocked** if it started **more than 5 hours ago** (`FIVE_HOURS_MS`) and hasn't been indexed by the Valve API yet. Clicking "Synchronize" on a blocked match opens [`ReplayRecoveryModal.tsx`](file:///c:/dev/lil-helper/src/components/history/ReplayRecoveryModal.tsx) for offline `.dem` replay parsing.
 >
 > **Season 2 Protection**: [`addMatchToQueue`](file:///c:/dev/lil-helper/src/services/logs/matchQueue.ts) rejects Season 2 matches immediately, [`HistoryList.tsx`](file:///c:/dev/lil-helper/src/components/history/HistoryList.tsx) stops without fallback on `season_2_blocked`, and history filtering uses the unified [`HeroFilter.tsx`](file:///c:/dev/lil-helper/src/components/HeroFilter.tsx) bar (ranked Season 1 matches only).
 
