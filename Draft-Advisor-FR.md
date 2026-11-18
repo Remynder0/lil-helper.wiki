@@ -2,46 +2,49 @@
 
 # 8. Draft Advisor — Optimiseur combinatoire
 
-> **Fichier clé** : [`draftAdvisor.ts`](file:///c:/dev/lil-helper/src/services/analytics/draftAdvisor.ts)
+> **Fichiers clés** : [`draftAdvisor.ts`](file:///c:/dev/lil-helper/src/services/analytics/draftAdvisor.ts), [`config.ts`](file:///c:/dev/lil-helper/src/config.ts) (`DRAFT_ADVISOR_CONFIG`), [`DraftDecisionTree.tsx`](file:///c:/dev/lil-helper/src/components/draft/DraftDecisionTree.tsx)
 
 ### Vue d'ensemble
 
 Le Draft Advisor évalue **toutes les combinaisons possibles** de :
-- **Héros** : Héro actuel OU tout héro disponible avec assez de matchs
+- **Héros** : Héros actuel OU tout héros disponible avec assez de matchs
 - **Lane** : Lane assignée OU swap avec un allié sur une autre lane
 
-### Score de lane pondéré
+### Winrate projeté par seuils francs & poids fixes (zéro lissage)
 
-$$\text{Score} = \frac{3.0 \times \text{LaneVsDirect} + 2.0 \times \text{LanePartnerSyn} + 1.5 \times \text{GenVsEnemy} + 1.0 \times \text{GenAllySyn} + 1.0 \times \text{PersonalBaseline}}{\text{TotalWeight}}$$
+Pour garantir une **parité de 100 % avec Analytics**, le Draft Advisor n'applique **aucun** lissage bayésien. Chaque statistique utilise le winrate exact visible dans Analytics (`wins / (wins + losses)`, hors `'cancel'`), activé avec un poids fixe dès que son seuil de représentativité est atteint (**0 % sous le seuil**). Le `laneOutcome` n'est **jamais** mélangé dans `projectedWinRate`.
 
-| Facteur | Poids | Source |
-|:---|:---:|:---|
-| Historique de lane directe vs adversaire | **3.0** | Lane-specific matchup history |
-| Synergie avec partenaire de duo | **2.0** | Lane-specific ally history |
-| Winrate global vs cet ennemi (fallback) | **1.5** | General match history vs enemy |
-| Synergie globale avec allié (fallback) | **1.0** | General ally synergy history |
-| Winrate personnel de base | **1.0** | Overall hero win rate |
+$$\text{ProjectedWR}(H, \text{lane}) = \frac{\sum_{i \in \text{facteurs représentatifs}} w_i \cdot \text{WR}_i}{\sum_{i \in \text{facteurs représentatifs}} w_i}$$
 
-### 4 types d'actions possibles
+| Facteur | Statistique utilisée (WR exact Analytics) | Seuil d'activation | Poids fixe (`DRAFT_ADVISOR_CONFIG`) |
+| :--- | :--- | :--- | :---: |
+| **1. Maîtrise du héros (`H`)** | WR global de match sur `H` | Toujours actif si `decided > 0` (héros filtré en `5/10`) | **`10.0`** |
+| **2. Opposants directs en lane (`E1`, `E2`)** | WR de match en **ayant lané** contre `E` (`laneOpponents`) | `getLaneSampleThreshold` (`2/3/5`) ; repli matchup global (`5/10`) à `0.5×` | **`2.0`** *(ou `1.0` repli)* |
+| **3. Partenaire direct de lane (`P`)** | WR de match en **ayant lané** avec `P` (`laneAllyId`) | `getLaneSampleThreshold` (`2/3/5`) ; repli synergie globale (`5/10`) à `0.5×` | **`1.5`** *(ou `0.75` repli)* |
+| **4. Ennemis 6v6 hors lane (×4)** | WR de match face à chaque ennemi des 2 autres lanes | `getSampleThreshold` (`5/10`) | **`1.5`** chacun |
+| **5. Alliés 6v6 hors lane (×4)** | WR de match avec chaque allié des 2 autres lanes | `getSampleThreshold` (`5/10`) | **`1.0`** chacun |
+| **6. Affinité de couleur de lane (`L`)** | WR de `H` sur `yellow`/`blue`/`green` | `getLaneSampleThreshold` (`2/3/5`) ; sinon écart du compte (`5/10`) | **`2.0`** *(ou `1.5` repli compte)* |
 
-| Type | Description |
-|:---|:---|
-| `stay_current` | Garder le héro et la lane actuels |
-| `switch_hero_only` | Changer de héro, rester sur la même lane |
-| `swap_lane_only` | Demander un swap de lane à un coéquipier |
-| `swap_lane_and_switch_hero` | Changer de héro ET swap de lane |
+### Indicateur séparé de difficulté de lane (`laneDifficulty`)
 
-### Deux options finales
+- Calculé séparément sur `DraftAction` (`'favorable' | 'neutral' | 'hard' | 'unknown'`) à partir de `laneOutcome` (`won` / `even` / `lost`) via `calculateLaneDominance`.
+- Exige au moins `getLaneSampleThreshold` rencontres sur le duo/vis-à-vis ciblé (sinon `'unknown'`).
+- Affiché sous forme de badge (*Favorable lane*, *Neutral lane*, *Hard lane*) dans [`DraftDecisionTree.tsx`](file:///c:/dev/lil-helper/src/components/draft/DraftDecisionTree.tsx) sans fausser `projectedWinRate`.
+
+### Décision de swap de lane & deux options finales
+
+Lors d'un échange avec un coéquipier `A`, **tout le contexte est recalculé** avec le nouveau duo, les nouveaux vis-à-vis, les 4 autres ennemis/alliés mis à jour et l'affinité de couleur de la lane cible.
 
 | Option | Description | Contrôle |
-|:---|:---|:---|
-| **Option 1** | Meilleure action absolue (toutes permutations) | Peut nécessiter l'accord d'un coéquipier |
-| **Option 2** | Meilleure action **sans swap** | 100% sous votre contrôle |
+| :--- | :--- | :--- |
+| **Option 1** (`bestOverallAction`) | Propose un swap uniquement si le gain dépasse `bestSafeActionWithoutSwap` d'au moins **`MIN_SWAP_GAIN_POINTS` (`+3 pts`)** | Indique la raison (`swapReason` : meilleur matchup et/ou meilleures conditions) |
+| **Option 2** (`bestSafeActionWithoutSwap`) | Meilleure action **sans swap** | 100 % sous ton contrôle |
 
 ### Tri des résultats
 
-1. Priorité aux actions **représentatives** (≥ threshold matchs)
-2. Puis par **win rate projeté** décroissant
-3. En cas d'égalité : préférer les actions **sans swap**
+1. Priorité aux héros **représentatifs** (≥ `getSampleThreshold` matchs)
+2. **Winrate projeté** décroissant
+3. Meilleure **`laneDifficulty`** (`favorable` > `neutral` > `unknown` > `hard`)
+4. En cas d'égalité : préférer les actions **sans swap**
 
 ---
